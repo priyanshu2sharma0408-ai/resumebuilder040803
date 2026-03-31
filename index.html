@@ -810,15 +810,23 @@ function resetForm() {
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
+function showPDFStatus(label) {
+  var btn = document.querySelector('.btn-print');
+  if (btn) {
+    btn.textContent = label;
+    setTimeout(function() { btn.textContent = '📥 Download PDF'; }, 3000);
+  }
+}
+
 function downloadPDF() {
   var element = document.getElementById('resume-output');
   if (!element || !element.innerHTML.trim()) {
-    showStatus('❌ Pehle resume generate karo!');
+    showPDFStatus('❌ Pehle resume generate karo!');
     return;
   }
   var nameField = document.getElementById('name');
   var fileName = (nameField && nameField.value.trim()) ? nameField.value.trim().replace(/\s+/g, '_') + '_Resume.pdf' : 'My_Resume.pdf';
-  showStatus('⏳ PDF bana raha hai...');
+  showPDFStatus('⏳ PDF bana raha hai...');
   var opt = {
     margin: 0.4,
     filename: fileName,
@@ -827,9 +835,9 @@ function downloadPDF() {
     jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
   };
   html2pdf().set(opt).from(element).save().then(function() {
-    showStatus('✅ PDF download ho gaya!');
+    showPDFStatus('✅ PDF download ho gaya!');
   }).catch(function() {
-    showStatus('❌ PDF download fail — browser print use karo');
+    showPDFStatus('❌ PDF download fail — browser print use karo');
     window.print();
   });
 }
